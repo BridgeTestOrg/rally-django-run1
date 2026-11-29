@@ -125,6 +125,7 @@
     countTimer = window.setTimeout(function () {
       countTimer = null;
       if (!owns(mine, search)) {
+        finish(mine);
         return;
       }
       var nodes = Array.prototype.slice.call(fragment.body.childNodes);
@@ -160,6 +161,7 @@
       })
       .then(function (html) {
         if (!owns(mine, search)) {
+          finish(mine); // only clears state when this is still the latest request
           return;
         }
         var fragment = parseFragment(html);
