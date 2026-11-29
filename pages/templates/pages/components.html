@@ -1,0 +1,49 @@
+{% comment %}
+Shared partials. They hold no copy: callers pass every string.
+Use as {% include "pages/components.html#badge" with label=... variant=... %}.
+{% endcomment %}
+
+{% comment %}
+section_heading: eyebrow, heading, tone ("light" | "dark"), id (on the h2, for
+the enclosing section's aria-labelledby).
+{% endcomment %}
+{% partialdef section_heading %}
+<div class="section-heading section-heading--{{ tone|default:'light' }}">
+  <p class="eyebrow">{{ eyebrow }}</p>
+  <h2 id="{{ id }}">{{ heading }}</h2>
+</div>
+{% endpartialdef %}
+
+{% comment %}
+badge: label, variant in playable | breezy | not_today | open | closed |
+success | duplicate.
+{% endcomment %}
+{% partialdef badge %}
+<span class="badge badge--{{ variant }}">{{ label }}</span>
+{% endpartialdef %}
+
+{% comment %}
+button: label, variant in ball | ghost | court, optional href (renders a link),
+optional type (default "button"), optional loading, optional class, optional id.
+A loading button is disabled and aria-busy; a loading link drops its href and
+is aria-disabled.
+{% endcomment %}
+{% partialdef button %}
+{% if href %}<a class="button button--{{ variant }}{% if loading %} is-loading{% endif %}{% if class %} {{ class }}{% endif %}"{% if id %} id="{{ id }}"{% endif %}{% if loading %} role="link" aria-disabled="true" aria-busy="true"{% else %} href="{{ href }}"{% endif %}>{% if loading %}<span class="spinner" aria-hidden="true"></span>{% endif %}<span class="button__label">{{ label }}</span></a>{% else %}<button class="button button--{{ variant }}{% if loading %} is-loading{% endif %}{% if class %} {{ class }}{% endif %}"{% if id %} id="{{ id }}"{% endif %} type="{{ type|default:'button' }}"{% if loading %} disabled aria-busy="true"{% endif %}>{% if loading %}<span class="spinner" aria-hidden="true"></span>{% endif %}<span class="button__label">{{ label }}</span></button>{% endif %}
+{% endpartialdef %}
+
+{% comment %}
+segmented: name (radio group name), legend, options (ordered (value, label)
+pairs), selected (the checked value), id_prefix (builds each radio's id and
+its label's for).
+{% endcomment %}
+{% partialdef segmented %}
+<fieldset class="segmented">
+  <legend class="segmented__legend">{{ legend }}</legend>
+  <div class="segmented__options">
+    {% for value, label in options %}
+    <label class="segmented__option" for="{{ id_prefix }}-{{ forloop.counter0 }}"><input class="segmented__input" type="radio" name="{{ name }}" id="{{ id_prefix }}-{{ forloop.counter0 }}" value="{{ value }}"{% if value == selected %} checked{% endif %}><span class="segmented__label">{{ label }}</span></label>
+    {% endfor %}
+  </div>
+</fieldset>
+{% endpartialdef %}
