@@ -1,6 +1,94 @@
-{% comment %}Live conditions shell (R-2): heading only. The Live ticket replaces this file; it links its stylesheet at the top and its deferred script at the end.{% endcomment %}
-<section id="live" class="live band band--ground" aria-labelledby="live-heading">
+{% load static %}{% comment %}
+Live conditions (RDJ-4). "/" renders the heading, the loading stamp and the
+skeleton grid; live.js fetches GET /live/, which renders the "cards" partial
+below, and swaps its [data-live-stamp] and [data-live-payload] in. All copy
+comes from content.live and content.hero.card.byTimeZone. The script tag sits
+right after the section, at the end of this file.
+{% endcomment %}
+<link rel="stylesheet" href="{% static 'pages/live/live.css' %}">
+<section id="live" class="live band band--ground" aria-labelledby="live-heading" data-live data-live-url="{% url 'live-fragment' %}">
   <div class="container">
-    {% include "pages/components.html#section_heading" with eyebrow=content.live.eyebrow heading=content.live.heading tone="light" id="live-heading" %}
+    <div class="live__head">
+      {% include "pages/components.html#section_heading" with eyebrow=content.live.eyebrow heading=content.live.heading tone="light" id="live-heading" %}
+      <div class="live__stamp-slot">
+        <span class="live__stamp live__stamp--fresh live__stamp-sizer" aria-hidden="true">{{ live.stamp_sample }}</span>
+        <p class="live__stamp-current" role="status" data-live-stamp-slot><span class="live__stamp">{{ content.live.stampLoading }}</span></p>
+      </div>
+    </div>
+    <div class="live__results" aria-live="polite" aria-busy="true" data-live-results>
+      {% partialdef skeleton inline %}
+      <div class="live__grid live__skeleton" aria-busy="true">
+        {% for _ in "123" %}
+        <div class="live__box live-skeleton" aria-hidden="true">
+          <span class="live-skeleton__bar live-skeleton__bar--city"></span>
+          <span class="live-skeleton__bar live-skeleton__bar--time"></span>
+          <span class="live-skeleton__bar live-skeleton__bar--badge"></span>
+          <span class="live-card__divider"></span>
+          <span class="live-skeleton__stats">
+            {% for _ in "123" %}
+            <span class="live-skeleton__stat">
+              <span class="live-skeleton__bar live-skeleton__bar--value"></span>
+              <span class="live-skeleton__bar live-skeleton__bar--label"></span>
+            </span>
+            {% endfor %}
+          </span>
+          <span class="live-skeleton__bar live-skeleton__bar--next"></span>
+        </div>
+        {% endfor %}
+      </div>
+      {% endpartialdef %}
+    </div>
+    <template data-live-fallback>{% partial notice %}</template>
   </div>
 </section>
+<script src="{% static 'pages/live/live.js' %}" defer></script>
+
+{% comment %}cards: the GET /live/ response. live: stamp, stamp_fresh, notice, cards.{% endcomment %}
+{% partialdef cards %}
+<div class="live__fragment">
+  <span class="live__stamp{% if live.stamp_fresh %} live__stamp--fresh{% endif %}" data-live-stamp>{{ live.stamp }}</span>
+  <div data-live-payload>
+    {% if live.notice %}{% with notice_icon=True %}{% partial notice %}{% endwith %}{% else %}
+    <div class="live__grid">
+      {% for card in live.cards %}{% partial card %}{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endpartialdef %}
+
+{% comment %}card: one city. kind is available | unavailable | no_slot.{% endcomment %}
+{% partialdef card %}
+<article class="live__box live-card live-card--{{ card.kind }}">
+  <h3 class="live-card__city">{{ card.city_name }}</h3>
+  <p class="live-card__time">{{ card.local_time }}</p>
+  {% if card.kind == "available" %}
+  {% include "pages/components.html#badge" with label=card.verdict_label variant=card.verdict %}
+  <span class="live-card__divider" aria-hidden="true"></span>
+  <dl class="live-card__stats">
+    {% for label, value in card.stats %}
+    <div class="live-card__stat"><dt class="live-card__label">{{ label }}</dt><dd class="live-card__value">{{ value }}</dd></div>
+    {% endfor %}
+  </dl>
+  <p class="live-card__next">{{ card.next_open }}</p>
+  {% elif card.kind == "unavailable" %}
+  <span class="live-card__divider" aria-hidden="true"></span>
+  <p class="live-card__message"><strong>{{ card.message }}</strong></p>
+  <p class="live-card__note">{{ card.note }}</p>
+  {% else %}
+  <span class="live-card__divider" aria-hidden="true"></span>
+  <p class="live-card__none">{{ card.next_open }}</p>
+  {% endif %}
+</article>
+{% endpartialdef %}
+
+{% comment %}notice: every city unavailable. The icon only in the server-rendered result.{% endcomment %}
+{% partialdef notice %}
+<div class="live-notice">
+  {% if notice_icon %}<img class="live-notice__icon" src="{% static 'pages/live/conditions-unavailable.svg' %}" alt="" width="28" height="28">{% endif %}
+  <div class="live-notice__text">
+    <p class="live-notice__title"><strong>{{ content.live.allUnavailableTitle }}</strong></p>
+    <p class="live-notice__body">{{ content.live.allUnavailableBody }}</p>
+  </div>
+</div>
+{% endpartialdef %}
