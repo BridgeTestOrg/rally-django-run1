@@ -224,7 +224,7 @@ a {
 }
 
 .button--ball:hover {
-  background: #C6E84A;
+  background: color-mix(in srgb, var(--ball) 88%, var(--ink));
 }
 
 .button--ghost {
@@ -243,7 +243,7 @@ a {
 }
 
 .button--court:hover {
-  background: #0E4224;
+  background: color-mix(in srgb, var(--court) 80%, var(--ink));
 }
 
 .button:disabled,
@@ -577,7 +577,7 @@ a {
   margin-top: 2px;
   font-size: 14px;
   line-height: 20px;
-  color: #26392F;
+  color: var(--ink);
   overflow-wrap: anywhere;
 }
 
