@@ -108,6 +108,23 @@ DATABASES = {
 }
 
 
+# Cache
+# https://docs.djangoproject.com/en/6.1/topics/cache/
+#
+# Successful weather forecasts are cached here for up to 10 minutes.
+# LocMemCache is per process: each worker process keeps its own copy. A
+# multi-process deployment that wants one shared cache changes only this
+# setting to a shared backend (for example Redis or the database cache).
+
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+        "LOCATION": "rally",
+        "TIMEOUT": 600,
+    }
+}
+
+
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
 
