@@ -1,0 +1,242 @@
+/* Waitlist section (comps 13-17). Scoped to .waitlist; tokens, focus ring,
+   buttons, badges, segmented control and the reduced-motion guard come from
+   rally.css. */
+
+/* Two columns aligned at the band's top padding. At 1280px the 1112px
+   container interior starts at x=84; 479fr + 48px + 585fr puts a 585px card
+   at x=611. */
+.waitlist {
+  /* Field border: lighter than --muted, still 3.18:1 on paper (WCAG 1.4.11). */
+  --waitlist-field-border: #869489;
+}
+
+.waitlist__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 479fr) minmax(0, 585fr);
+  column-gap: 48px;
+  align-items: start;
+}
+
+.waitlist__lead {
+  margin-top: 12px;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--on-court);
+}
+
+.waitlist__perks {
+  margin-top: 28px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.waitlist__perk {
+  position: relative;
+  padding-left: 34px;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--paper);
+}
+
+/* A decorative check mark: a ball-coloured disc with a CSS tick. */
+.waitlist__perk::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--ball);
+}
+
+.waitlist__perk::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 6px;
+  width: 8px;
+  height: 5px;
+  border-left: 2px solid var(--court);
+  border-bottom: 2px solid var(--court);
+  transform: rotate(-45deg);
+}
+
+.waitlist__card {
+  padding: 28px;
+  background: var(--paper);
+  border-radius: var(--radius-card);
+  color: var(--ink);
+}
+
+/* Visually hidden, still announced. */
+.waitlist__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Form */
+
+.waitlist-form {
+  display: grid;
+  gap: 20px;
+}
+
+.waitlist-form__field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.waitlist-form__label,
+.waitlist .segmented__legend {
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+
+.waitlist .segmented__legend {
+  margin-bottom: 8px;
+}
+
+.waitlist-form__input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--waitlist-field-border);
+  border-radius: var(--radius-control);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.waitlist-form__input::placeholder {
+  color: var(--muted);
+}
+
+.waitlist-form__select {
+  padding-inline: 16px 12px;
+}
+
+.waitlist .segmented__options {
+  flex-wrap: wrap;
+}
+
+.waitlist .segmented__option {
+  flex: 1 1 0;
+}
+
+.waitlist-form__field.is-invalid .waitlist-form__input,
+.waitlist-form__field.is-invalid .segmented__options {
+  border-color: var(--error);
+}
+
+.waitlist-form__error {
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--error);
+}
+
+.waitlist-form__error[hidden] {
+  display: none;
+}
+
+.waitlist-form__submit {
+  justify-self: start;
+  margin-top: 0;
+}
+
+.waitlist-form__fine {
+  margin-top: -4px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* Results (comps 16 and 17) */
+
+.waitlist-result {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+
+.waitlist-result__title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.waitlist-result__title:focus {
+  outline: none;
+}
+
+.waitlist-result__title:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.waitlist-result__body {
+  margin-top: -4px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.waitlist-result__cta {
+  margin-top: 8px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .waitlist__inner {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 32px;
+  }
+}
+
+@media (max-width: 520px) {
+  .waitlist .segmented__option {
+    padding: 0 8px;
+    font-size: 14px;
+  }
+
+  .waitlist-result__title {
+    font-size: 24px;
+  }
+}
+
+/* No comp exists here: let whole options wrap rather than break mid-word. */
+@media (max-width: 360px) {
+  .waitlist__card {
+    padding: 20px;
+  }
+
+  .waitlist .segmented__option {
+    flex: 1 1 auto;
+  }
+}
