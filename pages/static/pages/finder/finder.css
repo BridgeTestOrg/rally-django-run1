@@ -1,0 +1,255 @@
+/*
+ * Court finder (#courts). Scoped to .finder; reuses the shared tokens,
+ * container, band, segmented control, badge and button from rally.css and adds
+ * no new color values.
+ *
+ * At 1280px the 1160px container minus its 24px gutters leaves 1112px:
+ * a 360px panel at x=84, a 28px gap, and a 724px results column at x=472.
+ */
+
+.finder__layout {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  margin-top: 32px;
+}
+
+/* Filter panel */
+
+.finder__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  padding: 20px;
+  background: var(--ground);
+  border-radius: var(--radius-card);
+}
+
+.finder .segmented__options {
+  flex-wrap: wrap;
+  padding: 2px;
+}
+
+.finder .segmented__option {
+  flex: 1 1 auto;
+  padding: 0 8px;
+}
+
+.finder__checks {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.finder__check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding-inline: 4px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.finder__checkbox {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--court);
+  cursor: pointer;
+}
+
+.finder__submit {
+  align-self: flex-start;
+}
+
+/* Results summary: count line, clear link, local note */
+
+.finder__results {
+  min-width: 0;
+}
+
+.finder__summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 16px;
+  align-items: start;
+  margin-top: 8px;
+  margin-bottom: 12px;
+}
+
+.finder__count {
+  /* Keep the line's height while its text is briefly cleared. */
+  min-height: 1.5em;
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.finder__note {
+  margin-top: 24px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.finder__clear {
+  display: inline-flex;
+  align-items: center;
+  font-size: 15px;
+  line-height: 1.6;
+  font-weight: 600;
+  color: var(--court-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+/* Court rows */
+
+.finder__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.court-row {
+  padding: 16px 18px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+
+.court-row--closed {
+  background: var(--ground);
+}
+
+.court-row__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.court-row__text {
+  min-width: 0;
+}
+
+.court-row__name {
+  font-family: var(--font-display);
+  font-size: 18px;
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.court-row__meta {
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.court-row__status {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--court-2);
+}
+
+.court-row--closed .court-row__status {
+  color: var(--badge-grey-ink);
+}
+
+.court-row .badge {
+  flex: none;
+}
+
+.court-row__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 12px;
+  background: var(--ground);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* Empty state */
+
+.finder__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 40px 24px;
+  text-align: center;
+  border: 1px dashed color-mix(in srgb, var(--line) 55%, var(--muted));
+  border-radius: var(--radius-card);
+}
+
+.finder__empty-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.finder__empty-body {
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.finder__empty-action {
+  margin-top: 12px;
+}
+
+/* Busy state is announced through aria-busy; no animation. */
+
+/* Stack at 1024px and below. */
+@media (max-width: 1024px) {
+  .finder__layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+}
+
+@media (max-width: 520px) {
+  .finder__panel {
+    padding: 14px;
+  }
+
+  .finder .segmented__option {
+    font-size: 14px;
+  }
+
+  .finder__empty {
+    padding: 32px 16px;
+  }
+}
