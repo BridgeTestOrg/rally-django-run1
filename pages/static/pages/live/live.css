@@ -31,8 +31,14 @@
   visibility: hidden;
 }
 
+.live__stamp-current {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Block-level in both the sizer and the slot, so their line boxes match. */
 .live__stamp {
-  display: inline-block;
+  display: block;
   font-size: 14px;
   line-height: 1.5;
   color: var(--muted);
@@ -53,7 +59,7 @@
 }
 
 .live__results {
-  margin-top: 28px;
+  margin-top: 32px;
 }
 
 .live__grid {
@@ -69,7 +75,7 @@
   align-items: flex-start;
   min-width: 0;
   min-height: 230px;
-  padding: 18px;
+  padding: 14px 18px 18px;
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
@@ -80,28 +86,28 @@
 .live-card__city {
   font-family: var(--font-display);
   font-size: 20px;
-  line-height: 1.35;
+  line-height: 26px;
   font-weight: 600;
   color: var(--ink);
   overflow-wrap: anywhere;
 }
 
 .live-card__time {
-  margin-top: 2px;
+  margin-top: 3px;
   font-size: 14px;
-  line-height: 1.5;
+  line-height: 20px;
   color: var(--muted);
 }
 
 .live-card .badge {
-  margin-top: 14px;
+  margin-top: 15px;
 }
 
 .live-card__divider {
   display: block;
   align-self: stretch;
   height: 1px;
-  margin-top: 12px;
+  margin-top: 14px;
   background: var(--line);
 }
 
@@ -115,7 +121,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   align-self: stretch;
-  margin: 16px 0 0;
+  margin: 13px 0 0;
 }
 
 /* The value reads above its label; the markup keeps dt before dd. */
@@ -129,7 +135,7 @@
   margin: 0;
   font-family: var(--font-display);
   font-size: 18px;
-  line-height: 1.35;
+  line-height: 24px;
   font-weight: 700;
   color: var(--ink);
   overflow-wrap: anywhere;
@@ -138,14 +144,14 @@
 .live-card__label {
   margin-top: 2px;
   font-size: 13px;
-  line-height: 1.4;
+  line-height: 18px;
   color: var(--muted);
 }
 
 .live-card__next {
-  margin-top: 16px;
+  margin-top: 13px;
   font-size: 14px;
-  line-height: 1.5;
+  line-height: 21px;
   font-weight: 600;
   color: var(--court-2);
 }
@@ -192,7 +198,7 @@
 .live-skeleton__bar--city {
   width: 225px;
   height: 20px;
-  margin-top: 2px;
+  margin-top: 4px;
 }
 
 .live-skeleton__bar--time {
@@ -207,12 +213,16 @@
   margin-top: 14px;
 }
 
+.live-skeleton .live-card__divider {
+  margin-top: 12px;
+}
+
 .live-skeleton__stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   align-self: stretch;
-  margin-top: 18px;
+  margin-top: 17px;
 }
 
 .live-skeleton__stat {
@@ -228,13 +238,13 @@
 .live-skeleton__bar--label {
   width: 51px;
   height: 12px;
-  margin-top: 10px;
+  margin-top: 9px;
 }
 
 .live-skeleton__bar--next {
   width: 274px;
   height: 14px;
-  margin-top: 22px;
+  margin-top: 20px;
 }
 
 @keyframes live-shimmer {
@@ -299,12 +309,12 @@
   }
 
   .live__stamp-slot {
-    margin: 16px 0 0;
+    margin: 28px 0 0;
     text-align: left;
   }
 
   .live__results {
-    margin-top: 32px;
+    margin-top: 42px;
   }
 }
 
