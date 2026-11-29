@@ -329,6 +329,10 @@ def test_section_shells_are_heading_only(client, no_network, section_id, key):
     assert data["eyebrow"] in shell
     assert re.search(rf'<h2 id="{section_id}-heading">{re.escape(data["heading"])}</h2>', shell)
     assert f'aria-labelledby="{section_id}-heading"' in shell
+    if section_id == "waitlist":
+        # RDJ-6 filled this shell with the waitlist form; its anchor and
+        # heading above still hold, and tests/unit/test_waitlist.py covers it.
+        return
     if section_id == "courts":
         return  # RDJ-5 replaced the finder shell with the working section.
     for tag in ("<form", "<input", "<button", "<script", "<h3", "<ul", "<ol"):
