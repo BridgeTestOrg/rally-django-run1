@@ -1,0 +1,315 @@
+/* Live conditions (RDJ-4). Scoped to .live; tokens from rally.css.
+   Cards and skeletons share .live__box, so their heights cannot drift. */
+
+.live__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+
+.live__head .section-heading {
+  min-width: 0;
+}
+
+/* The slot stacks the visible stamp over an invisible sample of the widest
+   loaded stamp, so the swap from loading to loaded never resizes it. */
+.live__stamp-slot {
+  display: grid;
+  min-width: 0;
+  margin-bottom: 10px;
+  text-align: right;
+}
+
+.live__stamp-sizer,
+.live__stamp-current {
+  grid-area: 1 / 1;
+}
+
+.live__stamp-sizer {
+  visibility: hidden;
+}
+
+.live__stamp {
+  display: inline-block;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+/* The small green dot: on a fresh stamp only, and in the sizer's sample. */
+.live__stamp--fresh::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
+  vertical-align: -1px;
+  border-radius: 50%;
+  background: var(--court-surface);
+  box-shadow: 0 0 0 3px var(--badge-green-bg);
+}
+
+.live__results {
+  margin-top: 28px;
+}
+
+.live__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* The shared box: cards and skeletons. Enlarged text grows it, never clips. */
+.live__box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  min-height: 230px;
+  padding: 18px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+
+/* City card */
+
+.live-card__city {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.live-card__time {
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.live-card .badge {
+  margin-top: 14px;
+}
+
+.live-card__divider {
+  display: block;
+  align-self: stretch;
+  height: 1px;
+  margin-top: 12px;
+  background: var(--line);
+}
+
+.live-card--unavailable .live-card__divider,
+.live-card--no_slot .live-card__divider {
+  margin-top: 14px;
+}
+
+.live-card__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  align-self: stretch;
+  margin: 16px 0 0;
+}
+
+/* The value reads above its label; the markup keeps dt before dd. */
+.live-card__stat {
+  display: flex;
+  flex-direction: column-reverse;
+  min-width: 0;
+}
+
+.live-card__value {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 18px;
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.live-card__label {
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.live-card__next {
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--court-2);
+}
+
+.live-card__message {
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.live-card__message strong {
+  font-weight: 700;
+}
+
+.live-card__note,
+.live-card__none {
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.live-card__none {
+  margin-top: 14px;
+}
+
+/* Skeleton card: the card's hierarchy in placeholder bars. */
+
+.live-skeleton__bar {
+  display: block;
+  max-width: 100%;
+  border-radius: var(--radius-control);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--line) 45%, var(--paper)) 0%,
+    color-mix(in srgb, var(--line) 15%, var(--paper)) 50%,
+    color-mix(in srgb, var(--line) 45%, var(--paper)) 100%
+  );
+  background-size: 200% 100%;
+  animation: live-shimmer 1.4s linear infinite;
+}
+
+.live-skeleton__bar--city {
+  width: 225px;
+  height: 20px;
+  margin-top: 2px;
+}
+
+.live-skeleton__bar--time {
+  width: 145px;
+  height: 14px;
+  margin-top: 10px;
+}
+
+.live-skeleton__bar--badge {
+  width: 84px;
+  height: 28px;
+  margin-top: 14px;
+}
+
+.live-skeleton__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  align-self: stretch;
+  margin-top: 18px;
+}
+
+.live-skeleton__stat {
+  display: block;
+  min-width: 0;
+}
+
+.live-skeleton__bar--value {
+  width: 71px;
+  height: 18px;
+}
+
+.live-skeleton__bar--label {
+  width: 51px;
+  height: 12px;
+  margin-top: 10px;
+}
+
+.live-skeleton__bar--next {
+  width: 274px;
+  height: 14px;
+  margin-top: 22px;
+}
+
+@keyframes live-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+/* All-unavailable notice: compact, no card minimum height. */
+
+.live-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 22px;
+  background: var(--paper);
+  border: 1px dashed color-mix(in srgb, var(--muted) 45%, var(--paper));
+  border-radius: var(--radius-card);
+}
+
+.live-notice__icon {
+  flex: none;
+  width: 28px;
+  height: 28px;
+}
+
+.live-notice__text {
+  min-width: 0;
+}
+
+.live-notice__title {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.live-notice__title strong {
+  font-weight: 700;
+}
+
+.live-notice__body {
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* Responsive: max-width queries include the boundary width. */
+
+@media (max-width: 1024px) {
+  .live__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .live__head {
+    display: block;
+  }
+
+  .live__stamp-slot {
+    margin: 16px 0 0;
+    text-align: left;
+  }
+
+  .live__results {
+    margin-top: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-skeleton__bar {
+    animation: none;
+  }
+}
