@@ -1,0 +1,92 @@
+{% load static rally %}
+{% comment %}
+Waitlist: "Get on the court list" (comps 13-17). Context: ``waitlist`` from
+pages.sections.waitlist.section_context; every visible string comes from
+content.waitlist. The persistent #waitlist-panel live region holds a
+replaceable [data-waitlist-content] child (the form or a result) and a status
+node that stays mounted; waitlist.js swaps only the child.
+{% endcomment %}
+
+{% partialdef level_error %}
+<fieldset class="segmented" aria-describedby="waitlist-level-error">
+  <legend class="segmented__legend">{{ legend }}</legend>
+  <div class="segmented__options">
+    {% for value, label in options %}
+    <label class="segmented__option" for="{{ id_prefix }}-{{ forloop.counter0 }}"><input class="segmented__input" type="radio" name="{{ name }}" id="{{ id_prefix }}-{{ forloop.counter0 }}" value="{{ value }}" aria-invalid="true" aria-describedby="waitlist-level-error"{% if value == selected %} checked{% endif %}><span class="segmented__label">{{ label }}</span></label>
+    {% endfor %}
+  </div>
+</fieldset>
+{% endpartialdef %}
+
+{% partialdef form %}
+<form class="waitlist-form" method="post" action="/#waitlist" novalidate data-waitlist-form data-submitting="{{ content.waitlist.submitting }}">
+  {% csrf_token %}
+  {% with form=waitlist.form %}
+  <div class="waitlist-form__field{% if form.email.errors %} is-invalid{% endif %}">
+    <label class="waitlist-form__label" for="waitlist-email">{{ content.waitlist.fields.email }}</label>
+    <input class="waitlist-form__input" type="email" name="email" id="waitlist-email" autocomplete="email" placeholder="{{ content.waitlist.fields.emailPlaceholder }}" value="{{ form.email.value|default_if_none:'' }}"{% if form.email.errors %} aria-invalid="true" aria-describedby="waitlist-email-error"{% endif %}>
+    {% if form.email.errors %}<p class="waitlist-form__error" id="waitlist-email-error">{{ form.email.errors.0 }}</p>{% endif %}
+  </div>
+  <div class="waitlist-form__field{% if form.city.errors %} is-invalid{% endif %}">
+    <label class="waitlist-form__label" for="waitlist-city">{{ content.waitlist.fields.city }}</label>
+    <select class="waitlist-form__input waitlist-form__select" name="city" id="waitlist-city"{% if form.city.errors %} aria-invalid="true" aria-describedby="waitlist-city-error"{% endif %}>
+      {% if waitlist.city_unset %}<option value="" selected>{{ content.waitlist.fields.city }}</option>{% endif %}
+      {% for value, label in form.fields.city.choices %}
+      <option value="{{ value }}"{% if value == form.city.value %} selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    {% if form.city.errors %}<p class="waitlist-form__error" id="waitlist-city-error">{{ form.city.errors.0 }}</p>{% endif %}
+  </div>
+  <div class="waitlist-form__field waitlist-form__level{% if form.level.errors %} is-invalid{% endif %}">
+    {% if form.level.errors %}
+    {% include "pages/sections/waitlist.html#level_error" with name="level" legend=content.waitlist.fields.level options=form.fields.level.choices selected=form.level.value id_prefix="waitlist-level" %}
+    <p class="waitlist-form__error" id="waitlist-level-error">{{ form.level.errors.0 }}</p>
+    {% else %}
+    {% include "pages/components.html#segmented" with name="level" legend=content.waitlist.fields.level options=form.fields.level.choices selected=form.level.value id_prefix="waitlist-level" %}
+    {% endif %}
+  </div>
+  <p class="waitlist-form__error waitlist-form__server-error" id="waitlist-server-error" data-waitlist-retry{% if not waitlist.server_error %} hidden{% endif %}>{{ waitlist.server_error|default:content.waitlist.errors.server }}</p>
+  {% include "pages/components.html#button" with label=content.waitlist.submit variant="court" type="submit" class="waitlist-form__submit" %}
+  <p class="waitlist-form__fine">{{ content.waitlist.fine }}</p>
+  {% endwith %}
+</form>
+{% endpartialdef %}
+
+{% partialdef joined %}
+<div class="waitlist-result waitlist-result--joined">
+  {% include "pages/components.html#badge" with label=content.waitlist.success.badge variant="success" %}
+  <h3 class="waitlist-result__title" tabindex="-1">{% fill content.waitlist.success.title place=waitlist.place city=waitlist.city_label %}</h3>
+  <p class="waitlist-result__body">{% fill content.waitlist.success.body email=waitlist.email %}</p>
+  {% include "pages/components.html#button" with label=content.waitlist.success.cta variant="court" href="#courts" class="waitlist-result__cta" %}
+</div>
+{% endpartialdef %}
+
+{% partialdef duplicate %}
+<div class="waitlist-result waitlist-result--duplicate">
+  {% include "pages/components.html#badge" with label=content.waitlist.duplicate.badge variant="duplicate" %}
+  <h3 class="waitlist-result__title" tabindex="-1">{{ content.waitlist.duplicate.title }}</h3>
+  <p class="waitlist-result__body">{% fill content.waitlist.duplicate.body email=waitlist.email city=waitlist.city_label date=waitlist.date %}</p>
+</div>
+{% endpartialdef %}
+
+<link rel="stylesheet" href="{% static 'pages/waitlist/waitlist.css' %}">
+<section id="waitlist" class="waitlist band band--court" aria-labelledby="waitlist-heading">
+  <div class="container waitlist__inner">
+    <div class="waitlist__intro">
+      {% include "pages/components.html#section_heading" with eyebrow=content.waitlist.eyebrow heading=content.waitlist.heading tone="dark" id="waitlist-heading" %}
+      <p class="waitlist__lead">{{ content.waitlist.lead }}</p>
+      <ul class="waitlist__perks">
+        {% for perk in content.waitlist.perks %}
+        <li class="waitlist__perk">{{ perk }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div id="waitlist-panel" class="waitlist__panel" aria-live="polite">
+      <div class="waitlist__card" data-waitlist-content data-state="{{ waitlist.state }}">
+        {% if waitlist.state == "joined" %}{% partial joined %}{% elif waitlist.state == "duplicate" %}{% partial duplicate %}{% else %}{% partial form %}{% endif %}
+      </div>
+      <p class="waitlist__status" role="status" data-waitlist-status></p>
+    </div>
+  </div>
+  <script src="{% static 'pages/waitlist/waitlist.js' %}" defer></script>
+</section>

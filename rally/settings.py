@@ -10,10 +10,28 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+
+# Rally settings. These are the only reads of the process environment for
+# application configuration; app code reads django.conf.settings instead.
+
+# The National Weather Service base URL, without a trailing slash.
+WEATHER_URL = os.environ.get("WEATHER_URL", "https://api.weather.gov").rstrip("/")
+
+# An ISO-8601 instant with an explicit offset that replaces the clock, kept raw.
+# pages.clock.now() parses it on every call.
+RALLY_NOW = os.environ.get("RALLY_NOW") or None
+
+# The SQLite file, resolved against BASE_DIR when relative.
+DATABASE_PATH = Path(os.environ.get("DATABASE_PATH", "data/rally.db"))
+if not DATABASE_PATH.is_absolute():
+    DATABASE_PATH = BASE_DIR / DATABASE_PATH
+DATABASE_PATH.parent.mkdir(parents=True, exist_ok=True)
 
 
 # Quick-start development settings - unsuitable for production
@@ -25,7 +43,7 @@ SECRET_KEY = "django-insecure-&%8o7lfi36wvk#y*xamnr+^hycbqmxf+yd#g83-+=lwv$ymyq+
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["localhost", "127.0.0.1", "[::1]"]
 
 
 # Application definition
@@ -62,6 +80,7 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
+                "pages.context_processors.rally",
             ],
         },
     },
@@ -76,7 +95,32 @@ WSGI_APPLICATION = "rally.wsgi.application"
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+        "NAME": DATABASE_PATH,
+        "OPTIONS": {
+            "transaction_mode": "IMMEDIATE",
+            "timeout": 5,
+            "init_command": "PRAGMA journal_mode=WAL;",
+        },
+        "TEST": {
+            "NAME": BASE_DIR / "test-results" / "test_rally.db",
+        },
+    }
+}
+
+
+# Cache
+# https://docs.djangoproject.com/en/6.1/topics/cache/
+#
+# Successful weather forecasts are cached here for up to 10 minutes.
+# LocMemCache is per process: each worker process keeps its own copy. A
+# multi-process deployment that wants one shared cache changes only this
+# setting to a shared backend (for example Redis or the database cache).
+
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+        "LOCATION": "rally",
+        "TIMEOUT": 600,
     }
 }
 
@@ -116,6 +160,7 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = "static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
 
 
 # Email

@@ -1,11 +1,107 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Rally</title>
-  </head>
-  <body>
-    <h1>Rally</h1>
-  </body>
-</html>
+{% extends "pages/base.html" %}
+{% load static %}
+
+{% block body %}
+{% partialdef header inline %}
+<header class="site-header band band--court">
+  <div class="container site-header__inner">
+    <span class="wordmark"><img class="wordmark__logo" src="{% static 'pages/img/logo.svg' %}" alt="" width="30" height="30"><span class="wordmark__name">{{ content.site.name }}</span></span>
+    <nav class="site-nav" aria-label="{{ content.header.navLabel }}">
+      <ul class="site-nav__links">
+        {% for link in content.header.nav %}
+        <li><a class="site-nav__link" href="{{ link.href }}">{{ link.label }}</a></li>
+        {% endfor %}
+      </ul>
+      {% include "pages/components.html#button" with label=content.header.cta variant="ball" href="#waitlist" class="site-nav__cta" %}
+    </nav>
+  </div>
+</header>
+{% endpartialdef %}
+
+<main>
+{% partialdef hero inline %}
+<section class="hero band band--court" aria-labelledby="hero-heading">
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <p class="eyebrow eyebrow--dark">{{ content.hero.eyebrow }}</p>
+      <h1 id="hero-heading" class="hero__headline">{{ content.hero.headline }} <span class="hero__accent">{{ content.hero.headlineAccent }}</span></h1>
+      <p class="hero__lead">{{ content.hero.lead }}</p>
+      <div class="hero__actions">
+        {% include "pages/components.html#button" with label=content.hero.primaryCta variant="ball" href="#waitlist" %}
+        {% include "pages/components.html#button" with label=content.hero.secondaryCta variant="ghost" href="#live" %}
+      </div>
+    </div>
+    <div class="hero__art">
+      <div class="court" role="img" aria-label="{{ content.hero.courtArtLabel }}">
+        <span class="court__line court__line--kitchen-top" aria-hidden="true"></span>
+        <span class="court__line court__line--kitchen-bottom" aria-hidden="true"></span>
+        <span class="court__line court__line--centre-top" aria-hidden="true"></span>
+        <span class="court__line court__line--centre-bottom" aria-hidden="true"></span>
+        <span class="court__net" aria-hidden="true"></span>
+        <span class="court__ball" aria-hidden="true"></span>
+      </div>
+      <div class="hero-card" aria-live="polite" aria-atomic="true">
+        <span class="badge badge--playable hero-card__badge" data-hero-card="badge">{{ content.hero.card.default.badge }}</span>
+        <div class="hero-card__text">
+          <p class="hero-card__name" data-hero-card="name">{{ content.hero.card.default.name }}</p>
+          <p class="hero-card__line" data-hero-card="line">{{ content.hero.card.default.line }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  {{ content.hero.card|json_script:"hero-card-data" }}
+  <script src="{% static 'pages/hero.js' %}" defer></script>
+</section>
+{% endpartialdef %}
+
+{% include "pages/sections/live.html" %}
+{% include "pages/sections/finder.html" %}
+
+{% partialdef how inline %}
+<section id="how" class="how band band--ground" aria-labelledby="how-heading">
+  <div class="container">
+    {% include "pages/components.html#section_heading" with eyebrow=content.how.eyebrow heading=content.how.heading tone="light" id="how-heading" %}
+    <ol class="how__steps">
+      {% for step in content.how.steps %}
+      <li class="how__step">
+        <span class="how__number" aria-hidden="true">{{ forloop.counter }}</span>
+        <h3 class="how__title">{{ step.title }}</h3>
+        <p class="how__body">{{ step.body }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+{% endpartialdef %}
+
+{% include "pages/sections/waitlist.html" %}
+
+{% partialdef faq inline %}
+<section id="faq" class="faq band band--paper" aria-labelledby="faq-heading">
+  <div class="container">
+    {% include "pages/components.html#section_heading" with eyebrow=content.faq.eyebrow heading=content.faq.heading tone="light" id="faq-heading" %}
+    <div class="faq__items">
+      {% for item in content.faq.items %}
+      <details class="faq__item">
+        <summary class="faq__question">{{ item.q }}</summary>
+        <p class="faq__answer">{{ item.a }}</p>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endpartialdef %}
+</main>
+
+{% partialdef footer inline %}
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <p class="site-footer__legal">{{ content.footer.legal }}</p>
+    <ul class="site-footer__links">
+      <li><a class="site-footer__link" href="#faq">{{ content.footer.faq }}</a></li>
+      <li><a class="site-footer__link" href="mailto:{{ content.footer.email }}">{{ content.footer.email }}</a></li>
+    </ul>
+  </div>
+</footer>
+{% endpartialdef %}
+{% endblock %}

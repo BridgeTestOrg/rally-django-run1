@@ -1,0 +1,72 @@
+{% load static %}
+{% comment %}
+Court finder (#courts). The filters live in the query string: the form is a
+plain GET to "/" and the server renders the rows from request.GET, so a reload,
+a shared link or a no-JS submit shows the same results. finder.js swaps the
+"results" partial (served by /finder/) in place on every change.
+{% endcomment %}
+<section id="courts" class="finder band band--paper" aria-labelledby="courts-heading">
+  <link rel="stylesheet" href="{% static 'pages/finder/finder.css' %}">
+  <div class="container">
+    {% include "pages/components.html#section_heading" with eyebrow=content.finder.eyebrow heading=content.finder.heading tone="light" id="courts-heading" %}
+    <div class="finder__layout">
+      <form class="finder__panel" method="get" action="/" aria-label="{{ content.finder.formLabel }}" autocomplete="off" data-finder-form data-default-state="{{ finder.groups.state.default }}" data-default-day="{{ finder.groups.day.default }}" data-default-time="{{ finder.groups.time.default }}">
+        {% with group=finder.groups.state %}{% include "pages/components.html#segmented" with name=group.name legend=group.legend options=group.options selected=group.selected id_prefix=group.id_prefix %}{% endwith %}
+        {% with group=finder.groups.day %}{% include "pages/components.html#segmented" with name=group.name legend=group.legend options=group.options selected=group.selected id_prefix=group.id_prefix %}{% endwith %}
+        {% with group=finder.groups.time %}{% include "pages/components.html#segmented" with name=group.name legend=group.legend options=group.options selected=group.selected id_prefix=group.id_prefix %}{% endwith %}
+        <fieldset class="finder__checks">
+          <legend class="segmented__legend">{{ finder.groups.mustHave.legend }}</legend>
+          {% for box in finder.groups.mustHave.boxes %}
+          <label class="finder__check" for="{{ box.id }}"><input class="finder__checkbox" type="checkbox" name="{{ box.name }}" id="{{ box.id }}" value="1"{% if box.checked %} checked{% endif %}><span class="finder__check-label">{{ box.label }}</span></label>
+          {% endfor %}
+        </fieldset>
+        <noscript>{% include "pages/components.html#button" with label=content.finder.submitNoScript variant="court" type="submit" class="finder__submit" %}</noscript>
+      </form>
+
+      {% partialdef results inline %}
+      <div class="finder__results" data-finder-results data-finder-key="{{ finder.results.key }}">
+        <div class="finder__summary">
+          <div class="finder__live" aria-live="polite">
+            <p class="finder__count" data-finder-count>{{ finder.results.count_line }}</p>
+            <p class="finder__note">{{ content.finder.localNote }}</p>
+          </div>
+          <a class="finder__clear" href="/#courts">{{ content.finder.clear }}</a>
+        </div>
+        <div class="finder__body" data-finder-body>
+          {% if finder.results.rows %}
+          <ul class="finder__list" data-finder-list>
+            {% for row in finder.results.rows %}{% partial row %}{% endfor %}
+          </ul>
+          {% else %}
+          <div class="finder__empty">
+            <p class="finder__empty-title">{{ content.finder.emptyTitle }}</p>
+            <p class="finder__empty-body">{{ content.finder.emptyBody }}</p>
+            {% include "pages/components.html#button" with label=content.finder.clear variant="court" href="/#courts" class="finder__empty-action" %}
+          </div>
+          {% endif %}
+        </div>
+      </div>
+      {% endpartialdef %}
+    </div>
+  </div>
+  <script src="{% static 'pages/finder/finder.js' %}" defer></script>
+</section>
+
+{% comment %}row: one court row; expects "row" from build_results().{% endcomment %}
+{% partialdef row %}
+<li class="court-row{% if row.closed %} court-row--closed{% endif %}" data-court-id="{{ row.id }}">
+  <div class="court-row__head">
+    <div class="court-row__text">
+      <h3 class="court-row__name">{{ row.name }}</h3>
+      <p class="court-row__meta">{{ row.meta }}</p>
+      <p class="court-row__status">{{ row.status }}</p>
+    </div>
+    {% include "pages/components.html#badge" with label=row.badge_label variant=row.badge_variant %}
+  </div>
+  {% if not row.closed and row.chips %}
+  <ul class="court-row__chips">
+    {% for chip in row.chips %}<li class="chip">{{ chip }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+</li>
+{% endpartialdef %}
