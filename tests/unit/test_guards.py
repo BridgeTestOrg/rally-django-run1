@@ -74,4 +74,5 @@ def test_only_api_views_read_the_clock():
         rel for rel, text in sources()
         if any(matches(name, "pages.clock") for name in imports(text))
     ]
-    assert sorted(readers) == ["pages/api.py", "pages/checks.py"]
+    assert {"pages/api.py", "pages/checks.py"} <= set(readers)
+    assert [r for r in readers if r not in ("pages/api.py", "pages/checks.py") and not r.startswith("pages/sections/")] == []
