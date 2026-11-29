@@ -98,6 +98,14 @@ ticket does not edit them.
 - Retire the RDJ-2 shell-only assertions for sections whose tickets have
   replaced them, including the fixed h2/h3 count.
 
+**CI repair update.** To get the required `test` check green on this branch,
+the two `pages/tests.py` expectations were updated, not deleted. The
+`courts-finder` shell case still checks the eyebrow, heading and
+`aria-labelledby`, but skips the no-form/no-input tag list for the replaced
+section. The page-wide h2/h3 count excludes the finder's `court-row__name` h3s,
+whose number depends on the clock. The epic owner may still prefer one shared
+change across RDJ-4/5/6.
+
 ## 4. Scope deviations made
 
 - `tests/unit/__init__.py` and `tests/browser/__init__.py` (both empty).
