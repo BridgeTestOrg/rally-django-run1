@@ -1,0 +1,844 @@
+/* Rally: shared page styles. Light only. Values from rally-brief/design/styles.md. */
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("fonts/bricolage-grotesque/BricolageGrotesque-Variable.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/inter/InterVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Colors */
+  --ground: #F5F7F2;
+  --paper: #FFFFFF;
+  --ink: #0F2A1F;
+  --muted: #4A5D53;
+  --line: #D9E1DA;
+  --court: #14532D;
+  --court-2: #1E6B3D;
+  --court-surface: #1F7A45;
+  --ball: #D4F25C;
+  --ball-ink: #2B3A06;
+  --on-court: #CFE3D5;
+  --on-court-strong: #E4F1E7;
+  --error: #B42318;
+  --focus: #2563EB;
+  --badge-green-bg: #DCF5D0;
+  --badge-green-ink: #1B5E20;
+  --badge-amber-bg: #FFE9B8;
+  --badge-amber-ink: #7A4B00;
+  --badge-grey-bg: #E6E9EE;
+  --badge-grey-ink: #3B4250;
+
+  /* Radii */
+  --radius-control: 10px;
+  --radius-card: 14px;
+  --radius-court: 22px;
+  --radius-pill: 999px;
+
+  /* Fonts */
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  /* Layout */
+  --gutter: 24px;
+  --section-pad: 72px;
+
+  /* Hero card: fixed height for the longest supported card state. */
+  --hero-card-height: 72px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  font-weight: 400;
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+ul {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--court-2);
+}
+
+/* Focus: the exact ring everywhere. */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* On court-green bands, back the ring with a light halo outside it. */
+.band--court :focus-visible,
+.band--court .segmented__option:has(:focus-visible) {
+  box-shadow: 0 0 0 7px var(--paper);
+}
+
+/* Layout */
+
+.container {
+  width: 100%;
+  max-width: 1160px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.band {
+  padding-block: var(--section-pad);
+}
+
+.band--court {
+  background: var(--court);
+  color: var(--paper);
+}
+
+.band--ground {
+  background: var(--ground);
+}
+
+.band--paper {
+  background: var(--paper);
+}
+
+/* Section heading */
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--court-2);
+}
+
+.eyebrow--dark,
+.section-heading--dark .eyebrow {
+  color: var(--ball);
+}
+
+.section-heading h2 {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(28px, calc(22.74px + 1.348vw), 40px);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.section-heading--dark h2 {
+  color: var(--paper);
+}
+
+/* Badge */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge--playable,
+.badge--open,
+.badge--success {
+  background: var(--badge-green-bg);
+  color: var(--badge-green-ink);
+}
+
+.badge--breezy,
+.badge--duplicate {
+  background: var(--badge-amber-bg);
+  color: var(--badge-amber-ink);
+}
+
+.badge--not_today,
+.badge--closed {
+  background: var(--badge-grey-bg);
+  color: var(--badge-grey-ink);
+}
+
+/* Button */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.2;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.button--ball {
+  background: var(--ball);
+  color: var(--ball-ink);
+}
+
+.button--ball:hover {
+  background: color-mix(in srgb, var(--ball) 88%, var(--ink));
+}
+
+.button--ghost {
+  background: transparent;
+  border-color: var(--paper);
+  color: var(--paper);
+}
+
+.button--ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.button--court {
+  background: var(--court);
+  color: var(--paper);
+}
+
+.button--court:hover {
+  background: color-mix(in srgb, var(--court) 80%, var(--ink));
+}
+
+.button:disabled,
+.button[aria-disabled="true"],
+.button.is-loading {
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+
+.button:disabled:not(.is-loading) {
+  opacity: 0.55;
+}
+
+.spinner {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .spinner {
+    animation: rally-spin 0.8s linear infinite;
+  }
+}
+
+@keyframes rally-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Segmented control */
+
+.segmented {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.segmented__legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.segmented__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+}
+
+.segmented__option {
+  position: relative;
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.segmented__option:hover {
+  background: var(--ground);
+}
+
+/* Visually hidden but still focusable and keyboard-operable. */
+.segmented__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.segmented__option:has(:checked) {
+  background: var(--court);
+  color: var(--paper);
+}
+
+.segmented__option:has(:disabled) {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.segmented__option:has(:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Header */
+
+.site-header {
+  padding-block: 0;
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 72px;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--paper);
+}
+
+.wordmark__logo {
+  width: 30px;
+  height: 30px;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-width: 0;
+}
+
+.site-nav__links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--on-court-strong);
+  text-decoration: none;
+}
+
+.site-nav__link:hover {
+  color: var(--paper);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Hero */
+
+.hero {
+  padding-top: 56px;
+  padding-bottom: 72px;
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 452px);
+  align-items: center;
+  column-gap: 48px;
+  row-gap: 32px;
+}
+
+.hero__headline {
+  margin-top: 12px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(40px, calc(24.2px + 4.05vw), 76px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--paper);
+}
+
+.hero__accent {
+  display: block;
+  color: var(--ball);
+}
+
+.hero__lead {
+  max-width: 600px;
+  margin-top: 20px;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--on-court);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.hero__art {
+  position: relative;
+  width: 100%;
+}
+
+/* Court drawing */
+
+.court {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: var(--court-surface);
+  border: 6px solid var(--paper);
+  border-radius: var(--radius-court);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+.court__net,
+.court__line {
+  position: absolute;
+  display: block;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.court__net {
+  left: 0;
+  right: 0;
+  top: calc(50% - 3px);
+  height: 6px;
+  background: var(--paper);
+}
+
+.court__line--kitchen-top,
+.court__line--kitchen-bottom {
+  left: 0;
+  right: 0;
+  height: 3px;
+}
+
+.court__line--kitchen-top {
+  top: calc(32% - 1.5px);
+}
+
+.court__line--kitchen-bottom {
+  top: calc(68% - 1.5px);
+}
+
+.court__line--centre-top,
+.court__line--centre-bottom {
+  left: calc(50% - 1.5px);
+  width: 3px;
+}
+
+.court__line--centre-top {
+  top: 0;
+  height: 32%;
+}
+
+.court__line--centre-bottom {
+  top: 68%;
+  bottom: 0;
+}
+
+.court__ball {
+  position: absolute;
+  top: 20%;
+  right: 22%;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--ball);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.25);
+}
+
+/* Hero card: a sibling of the drawing, laid over it, inset 16px inside the
+   6px border. Fixed height so the time-zone swap never shifts layout. */
+
+.hero-card {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 22px;
+  height: var(--hero-card-height);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--paper);
+  border-radius: var(--radius-card);
+  color: var(--ink);
+}
+
+.hero-card__badge {
+  flex: none;
+  align-self: flex-start;
+  margin-top: 1px;
+}
+
+.hero-card__text {
+  min-width: 0;
+}
+
+.hero-card__name {
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.hero-card__line {
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+/* How it works */
+
+.how__steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 32px;
+  padding: 0;
+  list-style: none;
+}
+
+.how__step {
+  padding: 24px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+
+.how__number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--ball);
+  color: var(--ball-ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.how__title {
+  margin-top: 16px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.how__body {
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+/* FAQ */
+
+.faq__items {
+  max-width: 760px;
+  margin-top: 32px;
+}
+
+.faq__item {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq__question {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+  padding: 12px 40px 12px 0;
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--ink);
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq__question::-webkit-details-marker {
+  display: none;
+}
+
+.faq__question::marker {
+  content: "";
+}
+
+/* A CSS-drawn plus; the vertical bar hides when open. */
+.faq__question::before,
+.faq__question::after {
+  content: "";
+  position: absolute;
+  right: 2px;
+  top: 50%;
+  width: 14px;
+  height: 3px;
+  margin-top: -1.5px;
+  background: var(--court);
+  border-radius: 1px;
+}
+
+.faq__question::after {
+  transform: rotate(90deg);
+}
+
+.faq__item[open] > .faq__question::after {
+  transform: none;
+  opacity: 0;
+}
+
+.faq__question:hover {
+  color: var(--court-2);
+}
+
+.faq__answer {
+  padding: 0 40px 20px 0;
+  color: var(--muted);
+}
+
+/* Footer */
+
+.site-footer {
+  padding-block: 28px;
+  background: var(--ink);
+  color: var(--on-court);
+  font-size: 14px;
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer__links li + li::before {
+  content: "\00B7" / "";
+  padding-inline: 4px;
+}
+
+.site-footer__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--paper);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.site-footer__link:hover {
+  color: var(--ball);
+}
+
+/* Responsive: max-width queries include the boundary width. */
+
+@media (max-width: 768px) {
+  :root {
+    --section-pad: 56px;
+    --hero-card-height: 80px;
+  }
+
+  .site-nav__links {
+    display: none;
+  }
+
+  .hero {
+    padding-top: 40px;
+    padding-bottom: 56px;
+  }
+
+  .hero__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .court {
+    aspect-ratio: 16 / 10;
+  }
+
+  .hero-card {
+    padding: 8px 12px;
+    gap: 10px;
+  }
+
+  .hero-card__name {
+    font-size: 15px;
+    line-height: 20px;
+  }
+
+  .hero-card__line {
+    margin-top: 1px;
+    font-size: 13px;
+    line-height: 19px;
+  }
+
+  .how__steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .faq__question {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 520px) {
+  :root {
+    --gutter: 16px;
+  }
+
+  .site-header__inner {
+    gap: 12px;
+  }
+
+  .site-nav__cta {
+    padding-inline: 16px;
+  }
+}
+
+/* No comp exists here: a taller court (4:3, the limit) so the card clears
+   both the net and the ball. */
+@media (max-width: 360px) {
+  :root {
+    --hero-card-height: 76px;
+  }
+
+  .court {
+    aspect-ratio: 4 / 3;
+  }
+
+  .hero-card {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .hero-card__badge {
+    padding: 2px 8px;
+    font-size: 12px;
+  }
+
+  .hero-card__name {
+    font-size: 14px;
+    line-height: 18px;
+  }
+
+  .hero-card__line {
+    font-size: 12px;
+    line-height: 16px;
+  }
+}
+
+/* Reduced motion: stop every animation and transition. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
