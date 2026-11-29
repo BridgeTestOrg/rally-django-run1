@@ -74,4 +74,10 @@ def test_only_api_views_read_the_clock():
         rel for rel, text in sources()
         if any(matches(name, "pages.clock") for name in imports(text))
     ]
-    assert sorted(readers) == ["pages/api.py", "pages/checks.py"]
+    # API views, checks, and section views (modules under pages/sections/) may read the clock.
+    unexpected = [
+        rel for rel in readers
+        if rel not in ("pages/api.py", "pages/checks.py") and not rel.startswith("pages/sections/")
+    ]
+    assert unexpected == []
+    assert "pages/api.py" in readers and "pages/checks.py" in readers

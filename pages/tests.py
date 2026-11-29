@@ -279,7 +279,8 @@ def test_home_page_renders(client, no_network):
     for section_id in SECTION_IDS:
         assert page.count(f'id="{section_id}"') == 1
     assert page.count("<h1") == 1
-    assert len(re.findall(r"<h[23][ >]", page)) == 8
+    # Court-row names (RDJ-5 finder results) are h3s whose number depends on the clock.
+    assert len(re.findall(r"<h[23][ >](?!class=\"court-row__name\")", page)) == 8
     assert page.count("<details") == 5
     default = data["hero"]["card"]["default"]
     for text in (default["badge"], default["name"], default["line"]):
@@ -328,6 +329,8 @@ def test_section_shells_are_heading_only(client, no_network, section_id, key):
     assert data["eyebrow"] in shell
     assert re.search(rf'<h2 id="{section_id}-heading">{re.escape(data["heading"])}</h2>', shell)
     assert f'aria-labelledby="{section_id}-heading"' in shell
+    if section_id == "courts":
+        return  # RDJ-5 replaced the finder shell with the working section.
     for tag in ("<form", "<input", "<button", "<script", "<h3", "<ul", "<ol"):
         assert tag not in shell
 
