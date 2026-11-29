@@ -20,3 +20,21 @@ def check_rally_now(app_configs=None, **kwargs):
             )
         ]
     return []
+
+
+@checks.register()
+def check_court_data(app_configs=None, **kwargs):
+    """Fail ``manage.py check`` when data/courts.json is missing or malformed."""
+    from pages.courts import get_courts
+
+    try:
+        get_courts()
+    except ImproperlyConfigured as exc:
+        return [
+            checks.Error(
+                str(exc),
+                hint="Restore data/courts.json from the brief (it is copied byte for byte).",
+                id="pages.E002",
+            )
+        ]
+    return []
