@@ -4,6 +4,7 @@ import logging
 import re
 import threading
 from datetime import datetime
+from pathlib import Path
 
 import pytest
 from django.db import IntegrityError, OperationalError, connection, connections
@@ -14,6 +15,11 @@ from django.urls import reverse
 from pages import content, formatting, waitlist
 from pages.models import WaitlistSignup
 from pages.sections import waitlist as section
+
+# The test database is test-results/test_rally.db (rally/settings.py). That
+# directory is git-ignored, so a fresh checkout (CI) lacks it and SQLite cannot
+# create the file. Create it at import, before pytest-django builds the database.
+(Path(__file__).resolve().parents[2] / "test-results").mkdir(exist_ok=True)
 
 COMP_NOW = "2026-11-17T17:40:00-07:00"
 T1 = datetime.fromisoformat(COMP_NOW)
