@@ -140,6 +140,7 @@
 
 .waitlist .segmented__option {
   flex: 1 1 0;
+  font-size: 14px;
 }
 
 .waitlist-form__field.is-invalid .waitlist-form__input,
@@ -215,7 +216,7 @@
 @media (max-width: 768px) {
   .waitlist__inner {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 32px;
+    row-gap: 40px;
   }
 }
 
